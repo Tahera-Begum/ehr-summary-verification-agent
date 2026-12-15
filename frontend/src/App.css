@@ -1,0 +1,1343 @@
+:root {
+  --bg: #f3f6fb;
+  --panel: #ffffff;
+  --panel-soft: #f8fafc;
+  --border: #e2e8f0;
+  --text: #102033;
+  --muted: #64748b;
+  --blue: #2563eb;
+  --blue-dark: #1d4ed8;
+  --green: #15803d;
+  --yellow: #a16207;
+  --red: #b91c1c;
+  --purple: #6d28d9;
+  --shadow: 0 14px 35px rgba(15, 23, 42, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at top left, rgba(37, 99, 235, 0.08), transparent 34%),
+    var(--bg);
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  border: none;
+}
+
+.app-shell {
+  min-height: 100vh;
+}
+
+.app-header {
+  height: 84px;
+  padding: 0 32px;
+  background: rgba(15, 23, 42, 0.96);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.brand-block {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #60a5fa, #2563eb);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.35);
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+
+.app-header p {
+  margin: 4px 0 0;
+  color: #cbd5e1;
+  font-size: 14px;
+}
+
+.header-badge {
+  background: rgba(37, 99, 235, 0.16);
+  border: 1px solid rgba(96, 165, 250, 0.35);
+  color: #dbeafe;
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: 410px minmax(0, 1fr);
+  gap: 22px;
+  padding: 24px;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+.sidebar {
+  position: sticky;
+  top: 108px;
+  align-self: start;
+  max-height: calc(100vh - 124px);
+}
+
+.workspace {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.workspace-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 420px;
+  gap: 20px;
+  align-items: start;
+}
+
+.analysis-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+.panel,
+.empty-state-card {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  padding: 20px;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.panel-header h2 {
+  margin: 3px 0 0;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.muted-text {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.ghost-button {
+  background: #eff6ff;
+  color: var(--blue-dark);
+  border: 1px solid #bfdbfe;
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ghost-button:disabled,
+.primary-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.filter-grid label,
+.query-box label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.filter-grid input,
+.query-box textarea,
+.query-box select {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 10px 11px;
+  background: white;
+  color: var(--text);
+  outline: none;
+}
+
+.query-box textarea:focus,
+.query-box select:focus,
+.filter-grid input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+}
+
+.patient-list {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: calc(100vh - 310px);
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.patient-card {
+  width: 100%;
+  text-align: left;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px;
+  cursor: pointer;
+  transition: 0.18s ease;
+}
+
+.patient-card:hover {
+  border-color: #93c5fd;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(37, 99, 235, 0.09);
+}
+
+.patient-card-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.patient-card strong {
+  display: block;
+  font-size: 15px;
+}
+
+.patient-card span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.admission-chip {
+  flex: 0 0 auto;
+  background: #eff6ff;
+  color: var(--blue-dark) !important;
+  border-radius: 999px;
+  padding: 5px 8px;
+  font-weight: 800;
+}
+
+.mini-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0 10px;
+}
+
+.mini-stats span {
+  background: #f1f5f9;
+  color: #334155;
+  border-radius: 999px;
+  padding: 5px 8px;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.date-range {
+  display: flex;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.35;
+  flex-wrap: wrap;
+}
+
+.identity-pill,
+.evidence-count {
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #e2e8f0;
+  border-radius: 999px;
+  padding: 7px 10px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.metric-card {
+  background: linear-gradient(180deg, #f8fafc, #ffffff);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px;
+}
+
+.metric-card span {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 750;
+  margin-bottom: 7px;
+}
+
+.metric-card strong {
+  font-size: 24px;
+  letter-spacing: -0.03em;
+}
+
+.timeline-strip {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.timeline-strip div {
+  padding: 13px;
+  background: #f8fafc;
+}
+
+.timeline-strip div + div {
+  border-left: 1px solid var(--border);
+}
+
+.timeline-strip span {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 5px;
+}
+
+.timeline-strip strong {
+  font-size: 13px;
+}
+
+.admission-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 395px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.admission-card {
+  width: 100%;
+  text-align: left;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px;
+  cursor: pointer;
+  transition: 0.18s ease;
+}
+
+.admission-card:hover {
+  border-color: #93c5fd;
+  background: #f8fbff;
+}
+
+.admission-card.selected {
+  border-color: var(--blue);
+  background: #eff6ff;
+  box-shadow: inset 4px 0 0 var(--blue);
+}
+
+.admission-card-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.admission-card-top strong {
+  font-size: 14px;
+}
+
+.admission-card-top span {
+  color: var(--blue-dark);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.admission-card-dates {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 9px;
+}
+
+.admission-card-dates span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.empty-state-card {
+  text-align: center;
+  padding: 46px 24px;
+}
+
+.empty-state-icon {
+  font-size: 38px;
+  margin-bottom: 10px;
+}
+
+.empty-state-card h2 {
+  margin: 0;
+}
+
+.empty-state-card p {
+  color: var(--muted);
+  max-width: 520px;
+  margin: 10px auto 0;
+  line-height: 1.5;
+}
+
+.query-box {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.query-box textarea {
+  resize: vertical;
+  min-height: 112px;
+  line-height: 1.5;
+}
+
+.control-row {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) auto;
+  gap: 14px;
+  align-items: end;
+}
+
+.checkbox-control {
+  flex-direction: row !important;
+  align-items: center;
+  gap: 8px !important;
+  white-space: nowrap;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 11px 12px;
+}
+
+.checkbox-control input {
+  width: auto;
+}
+
+.context-banner {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px;
+}
+
+.context-banner span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.context-banner strong {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 5px 9px;
+}
+
+.primary-button {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: white;
+  border-radius: 14px;
+  padding: 13px 16px;
+  font-weight: 850;
+  cursor: pointer;
+  box-shadow: 0 12px 22px rgba(37, 99, 235, 0.22);
+}
+
+.summary-output {
+  background: #0f172a;
+  color: #e5e7eb;
+  border-radius: 18px;
+  padding: 18px;
+  line-height: 1.6;
+  max-height: 520px;
+  overflow-y: auto;
+}
+
+.summary-output p {
+  margin: 7px 0;
+}
+
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.status-card {
+  border-radius: 16px;
+  padding: 13px;
+  border: 1px solid var(--border);
+}
+
+.status-card span {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.status-card strong {
+  font-size: 24px;
+}
+
+.status-card.supported {
+  background: #ecfdf5;
+  color: var(--green);
+}
+
+.status-card.partial {
+  background: #fffbeb;
+  color: var(--yellow);
+}
+
+.status-card.unsupported {
+  background: #fef2f2;
+  color: var(--red);
+}
+
+.status-card.contradicted {
+  background: #f5f3ff;
+  color: var(--purple);
+}
+
+.claim-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.claim-card {
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 15px;
+  background: white;
+}
+
+.claim-header {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 9px;
+}
+
+.claim-status {
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 850;
+  text-transform: capitalize;
+}
+
+.claim-status.supported {
+  background: #dcfce7;
+  color: var(--green);
+}
+
+.claim-status.partial {
+  background: #fef3c7;
+  color: var(--yellow);
+}
+
+.claim-status.unsupported {
+  background: #fee2e2;
+  color: var(--red);
+}
+
+.claim-status.contradicted {
+  background: #ede9fe;
+  color: var(--purple);
+}
+
+.claim-text {
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.45;
+}
+
+.claim-explanation {
+  color: #475569;
+  line-height: 1.5;
+}
+
+.evidence-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.evidence-list span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.evidence-list code {
+  background: #f1f5f9;
+  border-radius: 10px;
+  padding: 7px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.evidence-details {
+  margin-top: 12px;
+}
+
+.evidence-details summary {
+  cursor: pointer;
+  color: var(--blue);
+  font-weight: 800;
+}
+
+.evidence-item {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px;
+  margin-top: 10px;
+}
+
+.evidence-item p {
+  color: #475569;
+  white-space: pre-wrap;
+  line-height: 1.45;
+}
+
+.error-box {
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+  border-radius: 14px;
+  padding: 12px;
+  line-height: 1.4;
+}
+
+.error-box.compact {
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+@media (max-width: 1250px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+    max-height: none;
+  }
+
+  .patient-list {
+    max-height: 420px;
+  }
+
+  .workspace-top {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .app-header {
+    height: auto;
+    padding: 18px;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .dashboard {
+    padding: 14px;
+  }
+
+  .metric-grid,
+  .status-grid,
+  .filter-grid,
+  .timeline-strip,
+  .control-row {
+    grid-template-columns: 1fr;
+  }
+
+  .panel,
+  .empty-state-card {
+    border-radius: 18px;
+    padding: 16px;
+  }
+}
+.filter-grid.two-col {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.filter-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.secondary-button {
+  background: #eff6ff;
+  color: var(--blue-dark);
+  border: 1px solid #bfdbfe;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.loaded-count {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.load-more-button {
+  width: 100%;
+  margin-top: 14px;
+  background: #0f172a;
+  color: white;
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-weight: 850;
+  cursor: pointer;
+}
+
+.patient-search-box {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.patient-search-box label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.search-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+}
+
+.search-row input {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 11px 12px;
+  background: white;
+  color: var(--text);
+  outline: none;
+}
+
+.search-row input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+}
+
+.clear-search-button {
+  background: transparent;
+  color: #64748b;
+  font-weight: 800;
+  cursor: pointer;
+  align-self: flex-start;
+  padding: 4px 0;
+}
+
+.loaded-row {
+  margin-top: 12px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.loaded-count {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 800;
+}
+.summary-output {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.summary-section {
+  border-radius: 20px;
+  padding: 20px 22px;
+  border: 1px solid #dbe4f0;
+  background: #ffffff;
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.04);
+}
+
+.summary-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.summary-section-header h3 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.2;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.summary-section-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.summary-paragraph {
+  margin: 0;
+  color: #475569;
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.summary-bullet-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.summary-bullet-row p {
+  margin: 0;
+  color: #475569;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.summary-bullet-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  margin-top: 9px;
+  flex-shrink: 0;
+  background: #2563eb;
+}
+
+.summary-evidence-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.summary-evidence-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1d4ed8;
+  font-size: 14px;
+  font-weight: 700;
+  word-break: break-all;
+}
+
+.summary-muted {
+  margin: 0;
+  color: #64748b;
+  font-size: 15px;
+}
+
+.summary-empty-state {
+  border: 1px dashed #cbd5e1;
+  background: #f8fafc;
+  border-radius: 18px;
+  padding: 20px;
+  color: #64748b;
+  font-size: 15px;
+}
+
+.summary-section--primary {
+  background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%);
+  border-color: #bfdbfe;
+}
+
+.summary-section--primary .summary-section-header h3 {
+  color: #1d4ed8;
+}
+
+.summary-section--info {
+  background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+  border-color: #d7e7ff;
+}
+
+.summary-section--neutral {
+  background: #ffffff;
+}
+
+.summary-section--warning {
+  background: linear-gradient(180deg, #fff7ed 0%, #ffffff 100%);
+  border-color: #fed7aa;
+}
+
+.summary-section--warning .summary-section-header h3 {
+  color: #c2410c;
+}
+
+.summary-section--evidence {
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+  border-color: #dbe4f0;
+}
+
+.metric-grid {
+  margin-top: 0;
+}
+
+.timeline-strip {
+  margin-top: 18px;
+}
+
+/* Admissions should scroll, not stretch the overview card */
+.admission-panel {
+  max-height: 560px;
+}
+
+.admission-panel .admission-list {
+  max-height: 430px;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+/* Make admission cards consistent but not too tall */
+.admission-card {
+  min-height: auto;
+  padding: 16px;
+}
+
+.admission-card-top {
+  min-height: auto;
+}
+
+.admission-card-dates {
+  min-height: auto;
+}
+/* FINAL FIX: compact patient overview layout */
+.workspace-top {
+  align-items: start !important;
+}
+
+.compact-overview {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  display: block !important;
+  justify-content: flex-start !important;
+}
+
+.overview-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.overview-header-row h2 {
+  margin: 4px 0 0;
+  font-size: 24px;
+  letter-spacing: -0.02em;
+}
+
+.compact-metric-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  margin-top: 0 !important;
+}
+
+.compact-metric-grid .metric-card {
+  min-height: 104px;
+  padding: 16px;
+}
+
+.compact-timeline-strip {
+  margin-top: 16px !important;
+}
+
+.admission-panel {
+  max-height: 560px !important;
+}
+
+.admission-panel .admission-list {
+  max-height: 430px !important;
+  overflow-y: auto !important;
+  padding-right: 6px !important;
+}
+
+/* FINAL TOP SECTION BALANCE */
+.workspace-top {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.25fr) minmax(420px, 0.95fr) !important;
+  gap: 24px !important;
+  align-items: start !important;
+}
+
+/* Keep both cards clean and visually balanced */
+.compact-overview,
+.admission-panel {
+  border-radius: 24px !important;
+}
+
+/* Make admissions card match the overview card height visually */
+.admission-panel {
+  height: 680px !important;
+  max-height: 680px !important;
+  overflow: hidden !important;
+}
+
+.admission-panel .admission-list {
+  flex: 1 !important;
+  max-height: 525px !important;
+  overflow-y: auto !important;
+  padding-right: 6px !important;
+  padding-bottom: 4px !important;
+}
+
+/* Slightly tighten admission cards */
+.admission-card {
+  padding: 16px 18px !important;
+  min-height: 116px !important;
+}
+
+/* Improve scroll behavior */
+.admission-panel .admission-list::-webkit-scrollbar,
+.patient-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+.admission-panel .admission-list::-webkit-scrollbar-thumb,
+.patient-list::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+
+.admission-panel .admission-list::-webkit-scrollbar-track,
+.patient-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* REAL FINAL FIX: stop forcing Admissions height */
+.workspace-top {
+  align-items: start !important;
+}
+
+/* Patient context stays compact */
+.compact-overview {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+}
+
+/* Admissions should NOT have a fixed height */
+.admission-panel {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+/* The list scrolls only when there are many cards */
+.admission-panel .admission-list {
+  flex: none !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: 520px !important;
+  overflow-y: auto !important;
+  padding-right: 6px !important;
+  padding-bottom: 0 !important;
+}
+
+/* Remove the fake huge empty bottom space */
+.admission-card {
+  min-height: 0 !important;
+  height: auto !important;
+}
+
+/* Cleaner admissions list */
+.admission-panel {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+.admission-panel .admission-list {
+  max-height: 620px !important;
+  overflow-y: auto !important;
+  padding-right: 6px !important;
+}
+
+.admission-card {
+  padding: 14px 18px !important;
+  border-radius: 18px !important;
+  min-height: 56px !important;
+}
+
+.admission-card.selected {
+  padding: 18px !important;
+}
+
+.admission-card.selected .admission-card-dates {
+  margin-top: 10px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+}
+
+.admission-card:not(.selected) .admission-card-dates {
+  display: none !important;
+}
+
+/* CLEAN ADMISSIONS TABLE DESIGN */
+.admissions-table-panel {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+.encounter-count {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+  border-radius: 999px;
+  padding: 7px 11px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.admissions-table-wrapper {
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.admissions-table-header {
+  display: grid;
+  grid-template-columns: 1.2fr 0.7fr 1fr 1fr;
+  gap: 12px;
+  padding: 12px 16px;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.admissions-table-body {
+  max-height: 520px;
+  overflow-y: auto;
+}
+
+.admission-table-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.2fr 0.7fr 1fr 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 15px 16px;
+  background: white;
+  border-bottom: 1px solid #eef2f7;
+  text-align: left;
+  cursor: pointer;
+  color: #334155;
+  transition: 0.15s ease;
+}
+
+.admission-table-row:hover {
+  background: #f8fbff;
+}
+
+.admission-table-row.selected {
+  background: #eff6ff;
+  box-shadow: inset 4px 0 0 #2563eb;
+}
+
+.admission-table-row:last-child {
+  border-bottom: none;
+}
+
+.admission-table-row span {
+  font-size: 14px;
+  color: #475569;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.admission-table-row .hadm-cell {
+  color: #0f172a;
+  font-weight: 900;
+}
+
+.admission-table-row .event-cell {
+  color: #1d4ed8;
+  font-weight: 900;
+}
+
+.admissions-table-body::-webkit-scrollbar {
+  width: 8px;
+}
+
+.admissions-table-body::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+
+.admissions-table-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@media (max-width: 1100px) {
+  .admissions-table-header,
+  .admission-table-row {
+    grid-template-columns: 1fr 0.6fr;
+  }
+
+  .admissions-table-header span:nth-child(3),
+  .admissions-table-header span:nth-child(4),
+  .admission-table-row span:nth-child(3),
+  .admission-table-row span:nth-child(4) {
+    display: none;
+  }
+}
+
+/* FIX: keep Load More button visible in patient sidebar */
+.sidebar {
+  max-height: calc(100vh - 124px) !important;
+}
+
+.sidebar-panel {
+  height: calc(100vh - 124px) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+
+.sidebar-panel .patient-list {
+  flex: 1 !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow-y: auto !important;
+  padding-right: 6px !important;
+  margin-top: 14px !important;
+}
+
+.load-more-button {
+  flex-shrink: 0 !important;
+  width: 100% !important;
+  margin-top: 12px !important;
+  margin-bottom: 0 !important;
+  position: sticky !important;
+  bottom: 0 !important;
+  z-index: 5 !important;
+  box-shadow: 0 -8px 18px rgba(15, 23, 42, 0.08) !important;
+}
+
+/* Small screens: let the sidebar grow normally */
+@media (max-width: 1250px) {
+  .sidebar,
+  .sidebar-panel {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .sidebar-panel .patient-list {
+    max-height: 520px !important;
+  }
+}
+
+/* Fix Overview width when no patient/admission is selected */
+.workspace-top:has(> :only-child) {
+  grid-template-columns: 1fr !important;
+}
+
+.workspace-top:has(> :only-child) > * {
+  grid-column: 1 / -1 !important;
+}
